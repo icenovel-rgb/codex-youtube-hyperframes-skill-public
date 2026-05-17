@@ -1,0 +1,16 @@
+# TTS environment
+.venv-supertonic/
+
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs / scratch
+*.log

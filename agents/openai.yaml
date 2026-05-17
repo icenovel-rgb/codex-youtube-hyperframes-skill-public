@@ -1,0 +1,3 @@
+﻿display_name: YouTube Hyperframes Generator
+short_description: Run a gated YouTube video pipeline from research to final Hyperframes MP4.
+default_prompt: Research a target audience, propose 3 video synopses, write the selected scenario after approval, generate image assets, prepare background music, and render the final Hyperframes video.
