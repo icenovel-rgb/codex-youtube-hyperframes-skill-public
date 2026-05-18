@@ -11,6 +11,10 @@ Collect or infer:
 - Topic or product category.
 - Region and language.
 - Channel goal: views, trust, sales, lead generation, education, retention.
+- Image generation style.
+- Caption policy: full narration, condensed, keywords only, mixed, or none.
+- Caption placement, scale, and readability needs.
+- Animation intensity: high, medium, low, or static/minimal.
 
 When popularity, trends, or current platform behavior matters, browse current sources. Prefer primary or high-signal sources. For YouTube examples, inspect titles, structures, hooks, durations, comment themes, and repeated formats instead of copying any creator's script.
 
@@ -21,6 +25,7 @@ Keep research compact:
 ```text
 Audience insight:
 Content pattern:
+Style defaults:
 Risk or constraint:
 Opportunity:
 ```
@@ -36,6 +41,8 @@ Emotional hook:
 Core promise:
 Structure:
 Visual direction:
+Caption approach:
+Animation intensity:
 Why it may work:
 
 Option 2 - ...

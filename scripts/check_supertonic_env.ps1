@@ -1,13 +1,21 @@
 param(
   [string]$ProjectRoot = (Get-Location).Path,
+  [string]$ToolRoot = "",
   [string]$PythonPath = ""
 )
 
 $ErrorActionPreference = "Stop"
 $project = Resolve-Path $ProjectRoot
-$venv = Join-Path $project ".venv-supertonic"
+$skillRoot = Split-Path -Parent (Split-Path -Parent $PSCommandPath)
+if (!$ToolRoot) {
+  $ToolRoot = Join-Path $skillRoot ".tool-env\supertonic"
+}
+$toolRootResolved = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolRoot)
+$venv = Join-Path $toolRootResolved ".venv"
+
 $result = [ordered]@{
   project_root = $project.Path
+  tool_root = $toolRootResolved
   venv_path = $venv
   python_found = $false
   venv_exists = Test-Path (Join-Path $venv "Scripts\python.exe")
@@ -41,10 +49,10 @@ if ($result.venv_exists) {
     & $venvPython -c "import supertonic; print('ok')" | Out-Null
     $result.supertonic_import_ok = $true
   } catch {
-    $result.notes += "Supertonic is not importable in the project venv."
+    $result.notes += "Supertonic is not importable in the shared tool venv."
   }
 } else {
-  $result.notes += "Project .venv-supertonic is missing. Create it before local TTS."
+  $result.notes += "Shared Supertonic tool venv is missing. Create it once before local TTS."
 }
 
 $result | ConvertTo-Json -Depth 5

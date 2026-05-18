@@ -10,6 +10,7 @@ Write prompts that specify:
 - Camera angle and framing.
 - Intended video role: hook, product reveal, proof, CTA, background, texture, cutout.
 - Aspect ratio or transparent background need.
+- Chosen image generation style from `brief/style_brief.md`.
 - Lighting, material, and style.
 - Text-free output unless the text must be part of the image.
 
@@ -38,6 +39,8 @@ Use full-bleed scene images for emotional hooks and backgrounds. Use transparent
 ## Consistency
 
 For multi-scene videos, keep a consistent palette, lens style, and lighting direction across generated images. Reuse the same reference image or description language when continuity matters.
+
+Carry the approved image style across every scene unless the scenario intentionally changes style for a transition or contrast moment. Avoid mixing photo-real, 3D, anime, and illustration styles in one video by accident.
 
 ## Editing Existing Images
 
@@ -73,6 +76,7 @@ Before final image generation, prepare a prompt table:
 scene:
 timestamp:
 visual purpose:
+image style:
 prompt:
 negative constraints:
 aspect ratio:

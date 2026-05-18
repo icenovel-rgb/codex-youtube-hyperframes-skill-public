@@ -2,6 +2,8 @@
 
 Use this reference during phase 4.
 
+Keep audio generators and dependency installs outside each video project. The project should contain only prompts, logs, generated audio, mixes, and final render inputs. Reuse shared tool environments where available.
+
 ## Preferred Free Automation: ComfyUI ACE-Step 1.5
 
 If a ComfyUI server is available and contains ACE-Step 1.5 audio nodes, prefer this path for free/local background music automation.

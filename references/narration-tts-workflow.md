@@ -4,7 +4,7 @@ Use this reference during phase 4 for narration generation.
 
 ## Environment Check First
 
-Before generating narration, check the project-local TTS environment:
+Before generating narration, check the shared TTS tool environment. The video project folder is for outputs only; do not create `.venv-supertonic`, model caches, or package installs inside each project.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File <SKILL_DIR>\scripts\check_supertonic_env.ps1 -ProjectRoot "<project>"
@@ -16,7 +16,13 @@ If `supertonic_import_ok` is false, ask the user for install/network approval, t
 powershell -ExecutionPolicy Bypass -File <SKILL_DIR>\scripts\setup_supertonic_env.ps1 -ProjectRoot "<project>"
 ```
 
-This creates `<project>\.venv-supertonic`, installs `supertonic`, and downloads the model on first initialization. The setup is intentionally project-local so the global skill can be reused across roots without depending on one workspace.
+This creates the shared default tool environment:
+
+```text
+<SKILL_DIR>\.tool-env\supertonic\.venv
+```
+
+Use `-ToolRoot "<shared-tool-folder>"` only when the user explicitly wants another reusable location. The setup script refuses a `ToolRoot` inside `ProjectRoot` to prevent duplicate installs across video projects.
 
 Known setup lessons from testing:
 
@@ -57,16 +63,16 @@ Rules:
 
 ## Synthesis
 
-Run synthesis with the project-local venv:
+Run synthesis with the shared tool venv:
 
 ```powershell
-.\.venv-supertonic\Scripts\python.exe <SKILL_DIR>\scripts\supertonic_narration.py --segments narration_segments.json
+<SKILL_DIR>\.tool-env\supertonic\.venv\Scripts\python.exe <SKILL_DIR>\scripts\supertonic_narration.py --segments narration_segments.json
 ```
 
 For a quick single-text smoke test:
 
 ```powershell
-.\.venv-supertonic\Scripts\python.exe <SKILL_DIR>\scripts\supertonic_narration.py --text "Test narration." --voice F1 --output assets\audio\narration\test.wav
+<SKILL_DIR>\.tool-env\supertonic\.venv\Scripts\python.exe <SKILL_DIR>\scripts\supertonic_narration.py --text "Test narration." --voice F1 --output assets\audio\narration\test.wav
 ```
 
 After segment generation, concatenate or time-align segment WAV files into:

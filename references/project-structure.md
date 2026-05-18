@@ -6,6 +6,8 @@ Use this reference during phase 0 and phase 3.
 
 The skill is global, but each video job must be isolated in a new project folder under the user-selected root. Never use the workspace root as a dumping ground for generated images, audio, screenshots, or renders.
 
+Project folders are output folders, not dependency folders. Do not install reusable tools, Python virtual environments, model caches, npm packages, ACE-Step, ComfyUI, or other generators inside a video project unless the user explicitly asks for a fully portable one-off project. Use the skill's shared `.tool-env/` folder or another approved shared tool folder instead.
+
 ## Initialization
 
 Create the project with:
@@ -15,6 +17,8 @@ node <SKILL_DIR>\scripts\init_video_project.js --root "<root-folder>" --name "<v
 ```
 
 The command prints the project path. Treat that path as the working directory for the rest of the job.
+
+If a project already contains accidental tool installs such as `.venv-supertonic`, `node_modules`, `_local_ai`, `ACE-Step-1.5`, or model cache folders, do not delete them automatically. Report them as cleanup candidates and use the shared tool environment for new work.
 
 ## Folder Contract
 

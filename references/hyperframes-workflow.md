@@ -26,7 +26,41 @@ Create a composition HTML file such as `index.html` or `index-en.html` with:
 - CSS custom properties for palette, safe-area margins, and timing constants.
 - Asset references relative to the composition file.
 - Text blocks with bounded width, explicit line-height, and no viewport-scaled font formulas.
+- UTF-8 encoded Korean/English captions written as real HTML text. Do not copy text from a mojibake terminal view.
+- Korean font family first, such as `"Noto Sans KR"`, plus only renderer-supported fallback fonts unless a local `@font-face` is provided.
 - Animation driven by Hyperframes-compatible data attributes or deterministic JavaScript timing.
+
+Follow `brief/style_brief.md` for caption and motion choices. If that file is missing, create a compact default before building:
+
+```text
+caption_policy:
+caption_position:
+caption_size:
+max_chars_per_line:
+animation_intensity:
+image_style:
+```
+
+Caption policy guidance:
+
+- Full narration captions: use for Shorts, accessibility, language learning, or when narration carries the story. Keep lines short and time them tightly.
+- Condensed captions: use for calm explainers, senior audiences, premium product videos, or long-form content where full captions would clutter the screen.
+- Keywords only: use for strong visual storytelling, ads, or cinematic videos.
+- No captions: use only when the user asks or the visuals are self-explanatory and narration is not essential.
+
+Caption layout guidance:
+
+- Bottom safe-area is the default for Shorts and narration-heavy videos.
+- Center emphasis is reserved for hooks, scene titles, and short punchlines.
+- Top labels work for categories, steps, or chapter markers.
+- Keep Korean lines especially short; avoid covering faces, products, logos, and CTA elements.
+
+Animation intensity guidance:
+
+- High: kinetic type, frequent scale/position changes, rapid transitions, layered parallax. Use for energetic Shorts and youth/trend content.
+- Medium: subtle zooms, clean wipes, occasional emphasis text, controlled transitions. Use as the default.
+- Low: slow pushes, fades, stable captions, minimal movement. Use for senior, medical, financial, trust-heavy, or long-form content.
+- Static/minimal: almost no motion except simple cuts/fades. Use when clarity or legal/compliance readability matters most.
 
 Short-form default structure:
 
@@ -62,7 +96,18 @@ Inspect screenshots manually. Fix these issues before rendering:
 - Cropped subjects or logos.
 - Text outside safe area.
 - Low contrast captions.
+- Captions that are too large, too small, too dense, or inconsistent with the selected caption policy.
+- Motion that is more intense or less readable than the selected animation intensity.
+- Mojibake or broken Korean/English captions, including replacement glyphs, stray `?/div>`, or unreadable CJK-looking garbage.
 - Timing that shows awkward in-between states.
+
+If Korean captions are broken:
+
+1. Stop before rendering the MP4.
+2. Rewrite the composition HTML as a UTF-8 file, preserving the Hyperframes root attributes and timeline registration.
+3. Replace corrupted caption markup with short, plain Korean strings directly in HTML.
+4. Avoid relying on PowerShell console output to judge encoding; verify through Hyperframes snapshots.
+5. Recapture the same representative timestamps and inspect the fixed frames before rendering.
 
 ## Render
 
@@ -100,6 +145,7 @@ ffprobe -v error -show_entries format=duration -show_entries stream=index,codec_
 
 - Composition file exists and references local assets correctly.
 - Snapshot frames have been inspected and are not blank.
+- Korean/English captions are readable in snapshots and do not show mojibake.
 - MP4 was rendered.
 - Final MP4 includes audio, unless silent output was requested.
 - `ffprobe` confirms expected duration and stream metadata.

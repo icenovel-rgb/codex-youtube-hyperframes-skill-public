@@ -1,4 +1,5 @@
-# TTS environment
+# Shared tool environments
+.tool-env/
 .venv-supertonic/
 
 # Python

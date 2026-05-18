@@ -16,18 +16,18 @@ Use standalone ACE-Step 1.5 when:
 
 Do not install automatically without approval. The repo and model downloads can be large.
 
-Recommended isolated location inside the user-selected root:
+Recommended isolated location in a shared tool folder outside any single video project:
 
 ```text
-<root>\_local_ai\ACE-Step-1.5
+<SKILL_DIR>\.tool-env\ACE-Step-1.5
 ```
 
 Expected official setup pattern:
 
 ```powershell
 # Install uv if missing, then:
-git clone https://github.com/ACE-Step/ACE-Step-1.5.git "<root>\_local_ai\ACE-Step-1.5"
-cd "<root>\_local_ai\ACE-Step-1.5"
+git clone https://github.com/ACE-Step/ACE-Step-1.5.git "<SKILL_DIR>\.tool-env\ACE-Step-1.5"
+cd "<SKILL_DIR>\.tool-env\ACE-Step-1.5"
 uv sync
 uv run acestep-api
 ```
@@ -41,7 +41,7 @@ Use the local API server if available. Keep generated files in the video project
 
 ## Fallback Order
 
-1. Project-local or root-local standalone ACE-Step 1.5 API/CLI.
+1. Shared standalone ACE-Step 1.5 API/CLI outside the video project.
 2. Existing ComfyUI ACE-Step 1.5 API with bundled workflow.
 3. Manual user-provided BGM file.
 4. Paid API only if explicitly requested and credentials/terms are available.

@@ -4,8 +4,9 @@ const path = require('path');
 
 function slugify(value) {
   return String(value || 'youtube-video')
+    .normalize('NFKC')
     .toLowerCase()
-    .replace(/[^a-z0-9가-힣]+/g, '-')
+    .replace(/[^\p{Letter}\p{Number}._-]+/gu, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 80) || 'youtube-video';
 }
@@ -24,7 +25,9 @@ function parseArgs(argv) {
   return args;
 }
 
-function mkdirp(p) { fs.mkdirSync(p, { recursive: true }); }
+function mkdirp(p) {
+  fs.mkdirSync(p, { recursive: true });
+}
 
 function main() {
   const args = parseArgs(process.argv);
@@ -59,9 +62,12 @@ function main() {
     format: args.format,
     duration_seconds: Number(args.duration),
     phase: 'initialized',
+    mode: args.mode || 'gated',
     gates: {
+      style_brief_ready: false,
       synopsis_selected: false,
       scenario_approved: false,
+      image_prompts_approved: false,
       images_ready: false,
       narration_ready: false,
       music_ready: false,
@@ -70,6 +76,7 @@ function main() {
   };
   fs.writeFileSync(path.join(projectDir, 'project_state.json'), JSON.stringify(state, null, 2), 'utf8');
   fs.writeFileSync(path.join(projectDir, 'assets', 'asset_manifest.json'), JSON.stringify({ assets: [] }, null, 2), 'utf8');
+  fs.writeFileSync(path.join(projectDir, 'brief', 'style_brief.md'), `# Style Brief\n\nimage_style:\ncaption_policy:\ncaption_position:\ncaption_size:\nmax_chars_per_line:\nanimation_intensity:\nnotes:\n`, 'utf8');
   fs.writeFileSync(path.join(projectDir, 'README.txt'), `Project: ${projectName}\nAll generated work for this video stays in this folder.\n`, 'utf8');
   console.log(projectDir);
 }

@@ -5,7 +5,10 @@ function parseArgs(argv) {
   const args = { maxChars: 220, language: 'ko', voice: 'F1', style: 'neutral', pace: 'normal' };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--help') { args.help = true; continue; }
+    if (a === '--help') {
+      args.help = true;
+      continue;
+    }
     if (!a.startsWith('--')) throw new Error(`Unexpected argument: ${a}`);
     const key = a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
     const val = argv[++i];
@@ -30,7 +33,9 @@ Options:
 function splitSentences(text) {
   const normalized = text.replace(/\r\n/g, '\n').replace(/\s+/g, ' ').trim();
   if (!normalized) return [];
-  return normalized.match(/[^.!?。！？]+[.!?。！？]?/g).map(s => s.trim()).filter(Boolean);
+  return (normalized.match(/[^.!?。！？]+[.!?。！？]?/gu) || [])
+    .map(s => s.trim())
+    .filter(Boolean);
 }
 
 function chunk(sentences, maxChars) {
