@@ -18,7 +18,11 @@ function parseArgs(argv) {
 }
 
 function safeName(value) {
-  return String(value).replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+  const cleaned = String(value)
+    .normalize('NFKC')
+    .replace(/[^\p{Letter}\p{Number}._-]+/gu, '-')
+    .replace(/^-+|-+$/g, '');
+  return cleaned || 'asset';
 }
 
 function main() {
@@ -38,16 +42,31 @@ function main() {
   const manifest = fs.existsSync(manifestPath)
     ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
     : { assets: [] };
-  manifest.assets.push({
+  const relFile = path.relative(project, dest).replace(/\\/g, '/');
+  const now = new Date().toISOString();
+  const entry = {
     scene,
     type: args.type || 'image',
     role: args.role || '',
     source,
-    file: path.relative(project, dest).replace(/\\/g, '/'),
+    file: relFile,
     prompt_summary: args.prompt || '',
     status: args.status || 'generated',
-    created_at: new Date().toISOString()
-  });
+    created_at: now
+  };
+  // The destination path is deterministic (scene + name), so re-registering the
+  // same asset updates its entry in place instead of duplicating it.
+  const existingIndex = manifest.assets.findIndex(a => a.file === relFile);
+  if (existingIndex >= 0) {
+    const previous = manifest.assets[existingIndex];
+    manifest.assets[existingIndex] = {
+      ...entry,
+      created_at: previous.created_at || now,
+      updated_at: now
+    };
+  } else {
+    manifest.assets.push(entry);
+  }
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
   console.log(dest);
 }

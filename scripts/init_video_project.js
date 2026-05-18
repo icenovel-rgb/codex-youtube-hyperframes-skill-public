@@ -22,6 +22,10 @@ function parseArgs(argv) {
   }
   if (!args.root) throw new Error('Missing --root');
   if (!args.name) throw new Error('Missing --name');
+  const duration = Number(args.duration);
+  if (!Number.isFinite(duration) || duration <= 0) {
+    throw new Error(`Invalid --duration: ${args.duration} (expected a positive number of seconds)`);
+  }
   return args;
 }
 
